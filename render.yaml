@@ -1,0 +1,24 @@
+# Render Blueprint — single-service deploy (frontend build served by the API).
+# Create at: render.com -> New -> Blueprint -> connect this GitHub repo.
+# You will be prompted for the sync:false values below (MongoDB Atlas URI etc).
+services:
+  - type: web
+    name: roomora
+    runtime: node
+    buildCommand: npm install --prefix server && npm install --prefix client && npm run build --prefix client
+    startCommand: npm start --prefix server
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CLIENT_URL
+        sync: false
+      - key: BOOTSTRAP_ADMIN_EMAIL
+        sync: false
+      - key: BOOTSTRAP_ADMIN_PASSWORD
+        sync: false
+      - key: BOOTSTRAP_ADMIN_NAME
+        value: Roomora Admin

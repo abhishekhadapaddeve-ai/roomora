@@ -1,5 +1,10 @@
 const TOKEN_KEY = 'roomora_token';
 
+// In production the API may live on another origin (e.g. Vercel frontend + Render backend).
+// Set VITE_API_BASE_URL at build time, e.g. https://roomora.onrender.com/api
+// Unset defaults to same-origin '/api' (local dev proxy / single-service deploy).
+const API_BASE = (import.meta.env.VITE_API_BASE_URL || '/api').replace(/\/$/, '');
+
 export function getToken() {
   return localStorage.getItem(TOKEN_KEY) || '';
 }
@@ -18,7 +23,7 @@ export async function apiRequest(path, options = {}) {
     ...(options.headers || {})
   };
 
-  const response = await fetch(`/api${path}`, {
+  const response = await fetch(`${API_BASE}${path}`, {
     ...options,
     headers
   });
