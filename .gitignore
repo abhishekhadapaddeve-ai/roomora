@@ -1,0 +1,22 @@
+# Dependencies & builds
+node_modules/
+dist/
+client/dist/
+
+# Environment & secrets (never committed)
+.env
+server/.env
+*.local
+
+# Runtime data & user uploads (never committed)
+server/data/
+server/uploads/
+server/private_uploads/
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db
+
+# Tooling state
+.kilo/
